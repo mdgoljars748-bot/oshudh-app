@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ওষুধ মনে করানো</title>
+<style>
+body{font-family:sans-serif;background:#e8f5e9;margin:0;padding:20px;text-align:center}
+h1{color:#2e7d32}
+input,button{font-size:18px;padding:12px;margin:6px;border-radius:10px;border:1px solid #aaa;width:85%}
+button{background:#2e7d32;color:#fff;border:none;font-weight:bold}
+.card{background:#fff;padding:14px;margin:10px 0;border-radius:12px;font-size:18px}
+.del{background:#c62828;width:auto;padding:6px 14px;font-size:15px}
+</style>
+</head>
+<body>
+<h1>💊 ওষুধ মনে করানো</h1>
+<p>ওষুধের নাম আর সময় লিখা যোগ করো। সময় হইলে এই পেজটা জানাইয়া দিবো।</p>
+<input id="name" placeholder="ওষুধের নাম, যেমন: প্রেশারের ওষুধ">
+<input id="time" type="time">
+<button onclick="add()">➕ যোগ করো</button>
+<div id="list"></div>
+<script>
+let meds=JSON.parse(localStorage.getItem('meds')||'[]');
+function show(){
+document.getElementById('list').innerHTML=meds.map((m,i)=>
+`<div class="card">💊 <b>${m.name}</b><br>⏰ ${m.time}<br><button class="del" onclick="del(${i})">মুছো</button></div>`).join('');
+}
+function add(){
+let n=document.getElementById('name').value,t=document.getElementById('time').value;
+if(!n||!t){alert('নাম আর সময় দুইটাই দাও');return}
+meds.push({name:n,time:t});localStorage.setItem('meds',JSON.stringify(meds));show();
+alert('যোগ হইছে ✅');
+}
+function del(i){meds.splice(i,1);localStorage.setItem('meds',JSON.stringify(meds));show()}
+setInterval(()=>{
+let d=new Date(),now=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+meds.forEach(m=>{if(m.time===now&&d.getSeconds()<5)alert('⏰ এখন '+m.name+' খাওয়ার সময় হইছে!')});
+},4000);
+show();
+</script>
+</body>
+</html>
