@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OTC সিগন্যাল চেকার</title>
+<style>
+body{font-family:sans-serif;background:#111827;margin:0;padding:16px;color:#fff}
+h1{text-align:center;color:#facc15}
+.card{background:#1f2937;padding:16px;margin:12px 0;border-radius:14px}
+select,button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:10px;font-size:17px}
+button{background:#facc15;font-weight:bold}
+#r{text-align:center;font-size:24px;font-weight:bold;padding:16px}
+</style></head><body>
+<h1>📈 OTC সিগন্যাল চেকার</h1>
+<div class="card">
+<label>১. পেয়ার কোনটা?</label>
+<select id="pair"><option>EUR/USD OTC</option><option>GBP/USD OTC</option><option>USD/JPY OTC</option><option>USD/BDT OTC</option><option>অন্য পেয়ার</option></select>
+
+<label>২. চার্ট কোন দিকে যাইতাছে?</label>
+<select id="trend"><option value="2">উপরে উঠতাছে ⬆️</option><option value="-2">নিচে নামতাছে ⬇️</option><option value="0">এক জায়গায় ঘুরতাছে ➡️</option></select>
+
+<label>৩. RSI কত দেখাইতাছে?</label>
+<select id="rsi"><option value="2">৩০ এর নিচে</option><option value="0">৩০ - ৭০ এর মাঝে</option><option value="-2">৭০ এর উপরে</option></select>
+
+<label>৪. শেষ ক্যান্ডেলটা কি রঙের?</label>
+<select id="candle"><option value="1">সবুজ 🟢</option><option value="-1">লাল 🔴</option></select>
+
+<label>৫. দাম এখন কোথায় আছে?</label>
+<select id="place"><option value="2">নিচের সাপোর্টের কাছে</option><option value="0">মাঝখানে</option><option value="-2">উপরের রেজিস্ট্যান্সের কাছে</option></select>
+
+<button onclick="check()">সিগন্যাল দেখাও</button>
+<div id="r"></div>
+<p style="color:#fca5a5">⚠️ এইটা শুধু সাহায্যের জন্য, লাভের গ্যারান্টি না। অল্প টাকায় আগে প্র্যাকটিস করো।</p>
+</div>
+<script>
+function check(){
+ let s=+trend.value + +rsi.value + +candle.value + +place.value;
+ if(s>=3) r.innerHTML="🟢 UP নাও<br><small>"+pair.value+" | শক্তি: "+s+"/৭</small>";
+ else if(s<=-3) r.innerHTML="🔴 DOWN নাও<br><small>"+pair.value+" | শক্তি: "+Math.abs(s)+"/৭</small>";
+ else r.innerHTML="🟡 এখন ট্রেড নিও না<br><small>সিগন্যাল দুর্বল, অপেক্ষা করো</small>";
+}
+</script></body></html>
