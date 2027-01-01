@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>হিসাববিজ্ঞান - দ্বাদশ শ্রেণি</title>
+<style>
+body{font-family:sans-serif;background:#eef6ff;margin:0;padding:16px}
+h1{text-align:center;color:#0b5cad}
+.card{background:#fff;padding:16px;margin:12px 0;border-radius:14px;box-shadow:0 2px 8px #0002}
+button{width:100%;padding:14px;margin:6px 0;border:0;border-radius:10px;background:#0b5cad;color:#fff;font-size:17px}
+.opt{background:#e8f1fb;color:#111;text-align:left}
+</style></head><body>
+<h1>📚 হিসাববিজ্ঞান ২য় পত্র</h1>
+<div class="card"><h2>অধ্যায়সমূহ</h2>
+<p>১. অংশীদারি ব্যবসায়ের হিসাব</p><p>২. কোম্পানির শেয়ার মূলধন</p>
+<p>৩. কোম্পানির ঋণপত্র</p><p>৪. আর্থিক বিবরণী বিশ্লেষণ</p>
+<p>৫. আর্থিক অনুপাত বিশ্লেষণ</p><p>৬. নগদ প্রবাহ বিবরণী</p>
+<p>৭. উৎপাদন ব্যয় হিসাব</p><p>৮. বাজেট ও বাজেটারি নিয়ন্ত্রণ</p></div>
+
+<div class="card"><h2>গুরুত্বপূর্ণ সূত্র</h2>
+<p><b>চলতি অনুপাত</b> = চলতি সম্পদ ÷ চলতি দায়</p>
+<p><b>ত্বরিত অনুপাত</b> = (চলতি সম্পদ - মজুদ) ÷ চলতি দায়</p>
+<p><b>মোট লাভের হার</b> = মোট লাভ ÷ বিক্রয় × ১০০</p>
+<p><b>নিট লাভের হার</b> = নিট লাভ ÷ বিক্রয় × ১০০</p>
+<p><b>মজুদ আবর্তন</b> = বিক্রীত পণ্যের ব্যয় ÷ গড় মজুদ</p></div>
+
+<div class="card"><h2>MCQ পরীক্ষা</h2><div id="q"></div><div id="r"></div></div>
+<script>
+const qs=[
+["চলতি অনুপাতের আদর্শ মান কত?",["১:১","২:১","৩:১","৪:১"],1],
+["ত্বরিত অনুপাতের আদর্শ মান কত?",["১:১","২:১","৩:১","০.৫:১"],0],
+["শেয়ার বাট্টা কোন ধরনের হিসাব?",["সম্পদ","দায়","ক্ষতি/ব্যয়","আয়"],2],
+["ঋণপত্রের সুদ কোথায় দেখানো হয়?",["লাভ-ক্ষতি হিসাবে","উদ্বৃত্তপত্রে শুধু","বাণিজ্য হিসাবে","কোথাও না"],0],
+["নগদ প্রবাহ কোন মান অনুযায়ী তৈরি হয়?",["IAS-1","IAS-2","IAS-7","IAS-16"],2]
+];
+let i=0,s=0;
+function show(){
+ if(i>=qs.length){q.innerHTML="";r.innerHTML="<h3>তোমার ফলাফল: "+s+" / "+qs.length+"</h3><button onclick='i=0;s=0;r.innerHTML=\"\";show()'>আবার পরীক্ষা দাও</button>";return}
+ q.innerHTML="<h3>"+(i+1)+". "+qs[i][0]+"</h3>"+qs[i][1].map((o,j)=>`<button class="opt" onclick="ans(${j})">${o}</button>`).join("");
+}
+function ans(j){if(j==qs[i][2])s++;i++;show()}
+show();
+</script></body></html>
